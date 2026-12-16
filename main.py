@@ -2,8 +2,6 @@ import mouse
 import keyboard
 import time
 
-end_key = "NONE"
-
 print("Auto-Clicker 1.0v")
 print("Made by HatchiDEV.")
 print("CTRL+C to exit")
@@ -21,7 +19,20 @@ def start(whatbutton):
 
     print("Going back...")
 
-def selectkey(): # Select the key for ending the autoclicking.
+def save(writeto, whatwrite):
+    try:
+        with open(writeto, "w") as file:
+            file.write(whatwrite)
+    except Exception as err:
+        print(err)
+
+def load(readwhere):
+    with open(readwhere, "r") as file:
+        return file.read()
+
+
+def selectkey(): # Select the key for ending the autoclicking. (DONE)
+    global end_key
     print("Please select a key.")
     key = keyboard.read_key()
     print("<python>: Selected key" + key)
@@ -29,7 +40,8 @@ def selectkey(): # Select the key for ending the autoclicking.
     x = input("<python>: ")
     if x == "Y":
         print("Saving key...")
-        # Finish saving program
+        end_key = key
+        save("END_KEY.txt", key)
     if x == "N":
         print("Restarting...")
         selectkey()
@@ -39,8 +51,11 @@ def selectkey(): # Select the key for ending the autoclicking.
         print("Incorrect option.")
         print("END SELECT_END_KEY")
 
+end_key = load("END_KEY.txt")
+
 print("\nWhat would you like to do?")
-print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS") = ixnput("<python>: ").upper()
+print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS")
+x = input("<python>: ").upper()
 
 
 while True:
@@ -50,8 +65,11 @@ while True:
         time.sleep(3)
         mouse.click("left")
     if x == "START_RIGHT":
+        print("Activating in 3 seconds...")
+        time.sleep(3)
         start("right")
     if x == "QUIT":
+        print("Quiting program...")
         break
     if x == "CREDITS":
         print("Made by HatchiDEV.")
