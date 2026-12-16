@@ -9,13 +9,20 @@ print("CTRL+C to exit")
 #mouse.click("left")
 
 def start(whatbutton):
-    print("Activating in 3 seconds...")
+    print("\nActivating in 3 seconds...")
     time.sleep(3)
+    print("Activated!")
     while True:
         mouse.click("left")
+        if keyboard.is_pressed(end_key):
+            print("Paused. Press CTRL+C to end or press your END_KEY to unpause.")
+            time.sleep(0.1)
+            while True:
+                if keyboard.is_pressed(end_key):
+                    print("Restarting...")
+                    break
+        # print(1)
         time.sleep(0.1)
-        if keyboard.read_key() == "a":
-            break
 
     print("Going back...")
 
@@ -51,22 +58,16 @@ def selectkey(): # Select the key for ending the autoclicking. (DONE)
         print("Incorrect option.")
         print("END SELECT_END_KEY")
 
-end_key = load("END_KEY.txt")
-
-print("\nWhat would you like to do?")
-print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS")
-x = input("<python>: ").upper()
+end_key = load("save_file/END_KEY.txt") # Load the key for ending the autoclicker.
 
 
 while True:
-    global x
+    print("\nWhat would you like to do?")
+    print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS")
+    x = input("<python>: ").upper()
     if x == "START_LEFT":
-        print("Activating in 3 seconds...")
-        time.sleep(3)
-        mouse.click("left")
+        start("left")
     if x == "START_RIGHT":
-        print("Activating in 3 seconds...")
-        time.sleep(3)
         start("right")
     if x == "QUIT":
         print("Quiting program...")
