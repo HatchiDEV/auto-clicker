@@ -1,12 +1,17 @@
-import mouse
-import keyboard
-import time
+try:
+    import mouse
+    import keyboard
+    import time
+except Exception as e:
+    print("An exception has occurred. Could not load library/libraries.")
+    print(e)
+    x = input("Press Enter to exit...")
+    exit()
 
 print("Auto-Clicker 1.0v")
 print("Made by HatchiDEV.")
 print("CTRL+C to exit")
 
-#mouse.click("left")
 
 def start(whatbutton):
     print("\nActivating in 3 seconds...")
@@ -24,19 +29,22 @@ def start(whatbutton):
         # print(1)
         time.sleep(0.1)
 
-    print("Going back...")
 
 def save(writeto, whatwrite):
     try:
         with open(writeto, "w") as file:
             file.write(whatwrite)
     except Exception as err:
+        print("An exception has occurred. Could not save to " + writeto)
         print(err)
 
 def load(readwhere):
-    with open(readwhere, "r") as file:
-        return file.read()
-
+    try:
+        with open(readwhere, "r") as file:
+            return file.read()
+    except Exception as e:
+        print("An exception has occurred. Could not load " + readwhere)
+        print(e)
 
 def selectkey(): # Select the key for ending the autoclicking. (DONE)
     global end_key
@@ -58,12 +66,16 @@ def selectkey(): # Select the key for ending the autoclicking. (DONE)
         print("Incorrect option.")
         print("END SELECT_END_KEY")
 
-end_key = load("save_file/END_KEY.txt") # Load the key for ending the autoclicker.
+def commands():
+    print("START_LEFT - Starts the auto-clicking the left mouse button.")
+    print("START_RIGHT - Starts the auto-clicking the right mouse button.")
 
+
+end_key = load("save_file/END_KEY.txt") # Load the key for ending the autoclicker.
 
 while True:
     print("\nWhat would you like to do?")
-    print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS")
+    print("START_LEFT   START_RIGHT   SELECT_END_KEY   QUIT   CREDITS   COMMANDS")
     x = input("<python>: ").upper()
     if x == "START_LEFT":
         start("left")
@@ -76,7 +88,5 @@ while True:
         print("Made by HatchiDEV.")
     if x == "SELECT_END_KEY":
         selectkey()
-
-    print(keyboard.read_key())
-    if keyboard.read_key() == "a":
-        break
+    if x == "COMMANDS":
+        commands()
